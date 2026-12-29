@@ -1,5 +1,27 @@
 #!/usr/bin/env bash
 
+# ============================================================
+# Git Daily Backup
+#
+# Interactively exports the files changed by selected commits
+# from the current Git repository into plain backup folders
+# under Backups/:
+#
+#   Backups/Backup-YYYY-MM-DD/  Files changed by commits on that date
+#   Backups/Backup_All/         Combined final state of all selected commits
+#
+# How it works:
+#   1. Scans the full commit history and shows each commit with its
+#      changed-file counts, total size, and commit message.
+#   2. Prompts for commit indexes to back up (for example: 1,3-5 or all).
+#   3. Writes the changed files into per-date folders and builds
+#      Backup_All by applying the selected commits in history order.
+#   4. Logs every change in _backup_changes.log inside each backup folder.
+#
+# The script only reads Git history; it does not create commits or
+# modify tracked repository files.
+# ============================================================
+
 set -u
 set -o pipefail
 
